@@ -73,9 +73,11 @@
     ".en-blur .kw,.en-blur .en-text{filter:blur(3px);opacity:.55;cursor:help}" +
     ".en-blur .kw:hover,.en-blur .en-text:hover{filter:none;opacity:1}" +
     ".en-blur .kw.on{filter:none;opacity:1}" +
+    ".en-blur .player + table td:first-child .en-text{filter:none;opacity:1;visibility:visible}" +
     ".zh-hide .zh,.zh-hide .zh-name,.zh-hide .zh-def,.zh-hide .zh-title{visibility:hidden}" +
     ".en-hide .kw{visibility:hidden}" +
     ".en-hide td{color:transparent}" +
+    ".en-hide .player + table td:first-child{color:#555}" +
     ".en-hide .zh,.en-hide .zh-name,.en-hide .zh-def{color:#888}" +
     "body{position:relative}" +
     ".zh-toggle{position:absolute;top:8px;right:8px;width:24px;height:24px;padding:0;" +
@@ -84,7 +86,16 @@
     "display:inline-flex;align-items:center;justify-content:center}" +
     ".zh-toggle:hover{opacity:1}" +
     ".zh-toggle .glyph{display:block}" +
-    ".zh-toggle.masked{background:#990000;color:#fff}";
+    ".zh-toggle.masked{background:#990000;color:#fff}" +
+    "@media print{" +
+    ".zh-toggle{display:none!important}" +
+    ".zh-blur .zh,.zh-blur .zh-name,.zh-blur .zh-def,.zh-blur .zh-title{visibility:hidden}" +
+    ".en-blur .kw,.en-blur .en-text{visibility:hidden}" +
+    ".en-blur td{color:transparent}" +
+    ".en-blur .player + table td:first-child{color:#555}" +
+    ".en-blur .player + table td:first-child .en-text{visibility:visible}" +
+    ".en-blur .zh,.en-blur .zh-name,.en-blur .zh-def{color:#888}" +
+    "}";
   document.head.appendChild(style);
 
   var button = document.createElement("button");
