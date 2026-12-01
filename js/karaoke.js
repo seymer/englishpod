@@ -13,7 +13,8 @@
   if (!audio) return;
 
   var style = document.createElement("style");
-  style.textContent = ".kw.on{background:#ffe08a;color:#201400;border-radius:2px}";
+  style.textContent = ".kw.on{background:#ffe08a;color:#201400;border-radius:2px}" +
+    "@media print{.kw.on{background:transparent!important;color:inherit!important;border-radius:0!important}}";
   document.head.appendChild(style);
 
   var byIndex = {};
